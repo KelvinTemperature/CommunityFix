@@ -78,6 +78,7 @@ DB_PASSWORD=yourpassword
 CLOUDINARY_CLOUD_NAME=your-cloud-name
 CLOUDINARY_API_KEY=your-api-key
 CLOUDINARY_API_SECRET=your-api-secret
+
 ```bash
 python manage.py migrate
 python manage.py createsuperuser
@@ -93,6 +94,7 @@ npm install
 
 Create a `.env` file in `frontend/`:
 VITE_API_BASE_URL=http://127.0.0.1:8000/api
+
 ```bash
 npm run dev
 ```
