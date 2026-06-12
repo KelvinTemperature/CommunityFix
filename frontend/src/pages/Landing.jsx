@@ -3,34 +3,40 @@ import { Link } from 'react-router-dom'
 import {
   MapPin, Camera, BarChart2, Shield,
   CheckCircle, ArrowRight, Users, Zap,
-  Clock, Tag, ThumbsUp
+  Clock, Tag, ThumbsUp, Mail, ExternalLink
 } from 'lucide-react'
 import { getPublicReports } from '../api/reports'
+import badRoad from '../assets/hero/damagedRoad.jpg'
+import flooding from '../assets/hero/flooding.jpg'
+import wasteDump from '../assets/hero/wastedumping.jpg'
+import poorInfrastructure from '../assets/hero/poorinstructure.jpg'
+import powerIssue from '../assets/hero/power.jpg'
+import waterSupply from '../assets/hero/waterSupply.jpg'
 
 // Free Unsplash images — community infrastructure issues
 const HERO_SLIDES = [
   {
-    url: 'https://images.unsplash.com/photo-1515162305285-0293e4767cc2?w=1600&auto=format&fit=crop&q=80',
+    url: badRoad,
     label: 'Damaged Roads',
   },
   {
-    url: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&auto=format&fit=crop&q=80',
+    url: flooding,
     label: 'Flooding',
   },
   {
-    url: 'https://images.unsplash.com/photo-1611735341450-74d61e660ad2?w=1600&auto=format&fit=crop&q=80',
+    url: wasteDump,
     label: 'Waste Dumping',
   },
   {
-    url: 'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1600&auto=format&fit=crop&q=80',
+    url: poorInfrastructure,
     label: 'Poor Infrastructure',
   },
   {
-    url: 'https://images.unsplash.com/photo-1545209463-4bc16e7b8b68?w=1600&auto=format&fit=crop&q=80',
+    url: powerIssue,
     label: 'Power Issues',
   },
   {
-    url: 'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=1600&auto=format&fit=crop&q=80',
+    url: waterSupply,
     label: 'Water Supply',
   },
 ]
@@ -107,6 +113,20 @@ const CATEGORY_LABELS = {
   environmental: 'Environmental Hazard',
   facility: 'Abandoned Facility',
   other: 'Other',
+}
+
+function XIcon({ size = 16, className = '' }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  )
 }
 
 export default function Landing() {
@@ -498,12 +518,45 @@ export default function Landing() {
       </section>
 
       {/* Footer */}
-      <footer className="py-8 px-4 border-t border-gray-100 bg-white">
-        <div className="max-w-6xl mx-auto flex items-center justify-between flex-wrap gap-4">
+      <footer className="py-10 px-4 border-t border-gray-100 bg-white">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+
+          {/* Brand */}
           <div className="flex items-center gap-2">
             <MapPin className="text-green-600" size={18} />
             <span className="font-bold text-green-600">CommunityFix</span>
           </div>
+
+          {/* Social Links */}
+          <div className="flex items-center gap-5">
+            <a
+              href="mailto:communityfix@gmail.com"
+              className="flex items-center gap-2 text-sm text-gray-500 hover:text-green-600 transition"
+            >
+              <Mail size={16} />
+              communityfix@gmail.com
+            </a>
+            <a
+              href="https://x.com/community5Fix"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-sm text-gray-500 hover:text-green-600 transition"
+            >
+              <XIcon size={15} />
+              @community5Fix
+            </a>
+            <a
+              href="https://www.linkedin.com/company/communityfix"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-sm text-gray-500 hover:text-green-600 transition"
+            >
+              <ExternalLink size={16} />
+              LinkedIn
+            </a>
+          </div>
+
+          {/* Copyright */}
           <p className="text-sm text-gray-400">
             © {new Date().getFullYear()} CommunityFix. Built for communities across Nigeria.
           </p>
